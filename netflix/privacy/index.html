@@ -3,7 +3,7 @@ layout: netflix
 permalink: /netflix/privacy/
 title: "Privacy policy — TidyWL for Netflix"
 description: "What TidyWL for Netflix reads, what it keeps in your browser, what leaves it — four public requests, title ids to our ratings table, a usage report, and for Pro a licence check and playlist sync — and why each permission is asked for. Plain language, no hedging."
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-06
 ---
 
 <!-- ── PRIVACY POLICY ──
@@ -195,6 +195,13 @@ last_modified_at: 2026-11-19
      (53d4269): no new fetch(), no new storage key, manifest.json changed in
      its version only.
 
+     2026-12-06, the website and the server only, no extension release: the
+     feedback page's optional email (this site's netflix/feedback/index.html;
+     tidywl-api src/netflix-feedback.js, EMAIL_KEEP_DAYS) and the notice the
+     server emails when an answer on either page comes with one (tidywl-api
+     src/reply-alert.js, which carries the page's name and an admin link and
+     nothing from the answer).
+
      This is the page the Chrome Web Store listing points at, so every sentence
      in it has to be true of the shipped build, not of the plan.
 
@@ -234,6 +241,10 @@ last_modified_at: 2026-11-19
     <p class="nf-policy-meta">
       Applies to <strong>TidyWL for Netflix</strong> version 0.1.0 and later, on Google Chrome.
       Published {{ site.data.netflix.privacy_published | date: "%-d %B %Y" }}.
+      Updated 6 December 2026, for the website only: a note on the feedback page can carry your email, if you want a
+      reply, and it is deleted after 28 days. When an answer there, or on the page that opens when you remove the
+      extension, comes with an email, our server sends us a notice that one arrived, with nothing from the answer in it.
+      The extension does not change.
       Updated 19 November 2026 for version 1.9.0: <em>All films</em> and <em>All shows</em> read Netflix's whole film or
       show catalogue when you pick one, 200 titles a request, one request at a time, and keep a copy in this browser for
       the day. A search Netflix reads as a person's name asks for one more request per page, for those results' cast.
@@ -331,8 +342,8 @@ last_modified_at: 2026-11-19
       <li><strong>What does leave is a random identifier and some counts.</strong> After you sync, remove or add titles, search, open a category, use a playlist or Tonight, are shown Pro's offer, or open the dashboard or the My List page for the first time in a day, and, from version 1.5.0, shortly after something fails, the extension sends tidywl.com a random ID for your install and your lifetime totals — how many titles you have removed and added, how many searches you have run, how large your My List is, and so on. Never which titles, never what you searched for, never which profile. From version 1.6.0, the counts of what failed also come with a one-word reason from a fixed list, never free text.</li>
       <li><strong>There is no switch in the extension to turn this off.</strong> Uninstalling stops it, and records not updated for 12 months are deleted.</li>
       <li><strong>From version 1.2.1, removing the extension opens one page on tidywl.com, asking why.</strong> Its address carries a few facts after a <code>#</code>, which a browser never sends to our server by itself: the version, your browser's language, how long you had the extension, how many titles you removed and how many days you opened the dashboard. From version 1.6.1 it also carries your install's random ID, if it has one. With that ID, opening the page tells us the extension was removed, with the ID and those facts, so the removal can be read alongside that install's usage counts. Without it, the facts go only with an answer. Your answer is sent only if you press Send, and whether you were on a trial or Pro is never sent. Your email is asked for only after that, is optional, and is deleted within 60 days. Answers are deleted 12 months after the day they arrive.</li>
-      <li><strong>From version 1.6.1, the dashboard links to a feedback page on tidywl.com, and once, after a big clean-up, asks you to answer a question there.</strong> It opens only if you click the link or the button on that ask. An answer there carries what you tapped or typed, whether you're on Free or Pro, the extension's version and where you opened it from. Never your licence key, never your install's ID. Answers are deleted after 12 months.</li>
-      <li><strong>There is no account and no sign-in.</strong> A Pro key is not an account: there is no password, and we never learn your email. The usage report's identifier is random, made in your browser, and linked to nothing that identifies you: not your Netflix account, not a profile, not your email, not a Pro key. From version 1.6.1 the page that opens when you remove the extension carries it too, so an answer there can be read alongside that install's counts.</li>
+      <li><strong>From version 1.6.1, the dashboard links to a feedback page on tidywl.com, and once, after a big clean-up, asks you to answer a question there.</strong> It opens only if you click the link or the button on that ask. An answer there carries what you tapped or typed, whether you're on Free or Pro, the extension's version and where you opened it from. Never your licence key, never your install's ID. Your email goes only if you leave it with a note for a reply, and is deleted after 28 days. Answers are deleted after 12 months.</li>
+      <li><strong>There is no account and no sign-in.</strong> A Pro key is not an account: there is no password, and we never learn your email unless you leave it yourself for a reply. The usage report's identifier is random, made in your browser, and linked to nothing that identifies you: not your Netflix account, not a profile, not your email, not a Pro key. From version 1.6.1 the page that opens when you remove the extension carries it too, so an answer there can be read alongside that install's counts.</li>
       <li><strong>Five other requests leave your browser, and none of them identifies you.</strong> A public settings file from tidywl.com; IMDb's public ratings file; Netflix's numeric title ids sent to Wikidata to look up the matching IMDb id; for a title its id cannot match, its name sent to IMDb's search and to Wikidata's; and, from version 1.1.0, Netflix's numeric title ids sent to our own ratings table, which answers with each one's IMDb rating. Each one is described in full below.</li>
       <li><strong>Custom playlists and pins use Chrome's own sync storage.</strong> That means Google carries them between your signed-in Chrome browsers. Without Pro sync we never see them.</li>
       <li><strong>Everything about your account is stored per Netflix profile</strong>, and uninstalling the extension removes everything it stored in that browser.</li>
@@ -1073,7 +1084,8 @@ last_modified_at: 2026-11-19
       you one question about your answer. If you type it and press that second Send, it goes to
       <code>https://tidywl.com/api/netflix/removed/email</code> with the answer's random id, and is stored on that
       answer's row with the day it was added. It is used for that one question, and for nothing else: no newsletter, no
-      list, never shared. <strong>It is deleted within 60 days of you leaving it</strong>; the answer stays, without it. To
+      list, never shared. When one arrives, our server sends us a notice by email that names the page and carries neither your
+      address nor anything from your answer. <strong>It is deleted within 60 days of you leaving it</strong>; the answer stays, without it. To
       have it deleted sooner, write to
       <!--email_off--><a href="mailto:support@tidywl.com">support@tidywl.com</a><!--email_on--> from that address.
     </p>
@@ -1140,20 +1152,29 @@ last_modified_at: 2026-11-19
           <tr><td>source</td><td>Where you opened the page from, such as the dashboard or What's New.</td></tr>
           <tr><td>day</td><td>The day the answer arrived, the day only, never a time.</td></tr>
           <tr><td>answer id</td><td>A random id the page makes for each question, so a changed answer, or a note added after a tap, replaces the first one rather than adding a second. It lives only in that tab and is not linked to your install.</td></tr>
+          <tr><td>email</td><td>Your email, only if you type it to get a reply, and only with a note. Since 6 December 2026.</td></tr>
         </tbody>
       </table>
     </div>
 
     <p>
-      <strong>Never sent:</strong> your licence key, your install's ID, anything from your Netflix account or profile,
-      and no email, since the page doesn't ask for one. Your IP address goes only to a rate limiter and is not written
-      down. Because an answer names nobody, it can't be replied to: if you'd like an answer, ask on
+      <strong>Your email, only if you leave it.</strong> Under the note there is a box for an email, if you'd like a
+      reply. It goes only with the note, is used only to reply to you, and is deleted 28 days later; sending your answer
+      again without it removes it. While it is kept it sits next to that answer, so that answer is no longer anonymous.
+      When one arrives, our server sends us a notice by email that names the page and carries neither your address nor
+      anything you typed. To have it deleted sooner, write to
+      <!--email_off--><a href="mailto:support@tidywl.com">support@tidywl.com</a><!--email_on--> from that address.
+    </p>
+    <p>
+      <strong>Never sent:</strong> your licence key, your install's ID, and anything from your Netflix account or
+      profile. Your IP address goes only to a rate limiter and is not written down. Without an email an answer names
+      nobody, so it can't be replied to; you can also ask on
       <a href="https://discord.gg/4j5u9xd35P" target="_blank" rel="noopener">Discord</a> or write to
       <!--email_off--><a href="mailto:support@tidywl.com">support@tidywl.com</a><!--email_on-->.
     </p>
     <p>
-      <strong>How long it is kept.</strong> Each answer is deleted 12 months after the day it arrived. The daily visit
-      count names nobody and is kept.
+      <strong>How long it is kept.</strong> Each answer is deleted 12 months after the day it arrived, and an email left
+      with it after 28 days. The daily visit count names nobody and is kept.
     </p>
 
     <h2>How long anything is kept, and how to remove it</h2>
@@ -1170,7 +1191,7 @@ last_modified_at: 2026-11-19
       <li><strong>A paired phone</strong> stays until you remove it in the extension. An unused pairing code is deleted when the next one is made, and cannot be used after ten minutes in any case.</li>
       <li><strong>Uninstalling</strong> removes everything the extension stored in that browser, and stops the usage report. It does not delete Pro's copy on our server — see <em>Requests about your data</em>. If you want to be certain your playlists are gone from your <em>other</em> signed-in Chrome browsers as well, delete them in the dashboard before you uninstall, so the deletion is what syncs.</li>
       <li><strong>An answer sent from the page that opens when you remove the extension</strong>, and from version 1.6.1 the row that says the page was opened, are deleted 12 months after the day they arrived. <strong>An email left with an answer is deleted within 60 days of being left</strong>, and the answer stays without it.</li>
-      <li><strong>An answer sent from the feedback page</strong>, from version 1.6.1, is deleted 12 months after the day it arrived. The daily counts of visits to that page and to the removal page name nobody and are kept.</li>
+      <li><strong>An answer sent from the feedback page</strong>, from version 1.6.1, is deleted 12 months after the day it arrived. <strong>An email left with it is deleted after 28 days</strong>, and the answer stays without it. The daily counts of visits to that page and to the removal page name nobody and are kept.</li>
     </ul>
     <p>
       <strong>What our server keeps.</strong> One record per install, on a server we run at tidywl.com — a Cloudflare

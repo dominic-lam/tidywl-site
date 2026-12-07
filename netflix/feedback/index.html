@@ -1,7 +1,7 @@
 ---
 layout: netflix
 title: "A quick question · TidyWL for Netflix"
-description: "The page the TidyWL for Netflix dashboard opens to ask a quick anonymous question: what you wish it did and which Pro feature you'd want most, or for a Pro subscriber, how they'd feel without Pro."
+description: "The page the TidyWL for Netflix dashboard opens to ask a quick question, anonymous unless you leave an email for a reply: what you wish it did and which Pro feature you'd want most, or for a Pro subscriber, how they'd feel without Pro."
 permalink: /netflix/feedback/
 sitemap: false
 robots: noindex
@@ -36,6 +36,23 @@ robots: noindex
   .fb .fq-note:disabled { opacity: 0.7; }
   .fb .fq-row { gap: 16px; margin-top: 18px; }
   .fb .fq-status { font-size: 0.9375rem; }
+
+  /* The optional email (2026-12-06): the YouTube twin's, at this page's size. It rides with the note only, so it sits
+     under the note and above Send. One label, one line of why, the field, an error after blur. */
+  .fb .fq-email { display: grid; gap: 6px; margin-top: 20px; }
+  .fb .fq-email-label { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+  .fb .fq-email-help { margin: 0 0 4px; font-size: 0.9375rem; line-height: 1.5; color: var(--text-muted); }
+  .fb .fq-email-input {
+    display: block; width: 100%; min-height: 54px; padding: 0 18px; box-sizing: border-box;
+    border: 1px solid var(--border); border-radius: 12px; background: var(--bg); color: inherit;
+    font: inherit; font-size: 1rem;
+  }
+  .fb .fq-email-input::placeholder { color: var(--text-muted); opacity: 1; }
+  .fb .fq-email-input:focus { outline: none; border-color: var(--text); box-shadow: 0 0 0 4px var(--fb-focus); }
+  .fb .fq-email-input:disabled { opacity: 0.7; }
+  .fb .fq-email-input[aria-invalid="true"] { border-color: var(--danger, var(--accent-text)); box-shadow: inset 0 0 0 1px var(--danger, var(--accent-text)); }
+  .fb .fq-email-err { margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--danger, var(--accent-text)); }
+  .fb .fq-email-hint { margin: 0; font-size: 0.9375rem; color: var(--text-muted); }
 
   /* Send: solid from the first moment. Disabled is a filled grey, never a ghost. */
   .fb .fq-send {
@@ -126,8 +143,15 @@ robots: noindex
       <div data-fq="more" hidden>
         <label class="fq-label" for="fb-pro-note">What do you use it for most?</label>
         <textarea class="fq-note" id="fb-pro-note" data-fq="note" rows="4" placeholder="A feature, a job, a habit. One line is plenty."></textarea>
+        <div class="fq-email">
+          <label class="fq-email-label" for="fb-pro-email">If you'd like me to write back, leave an email (optional)</label>
+          <p class="fq-email-help" id="fb-pro-email-help">I'll use it only to reply, then delete it after 28 days. Adding one means your note is no longer anonymous.</p>
+          <input class="fq-email-input" id="fb-pro-email" data-fq="email" type="email" placeholder="you@example.com" autocomplete="email" spellcheck="false" aria-describedby="fb-pro-email-help fb-pro-email-err">
+          <p class="fq-email-err" id="fb-pro-email-err" data-fq="email-error" hidden>That doesn't look like an email address.</p>
+        </div>
         <div class="fq-row">
           <button type="button" class="fq-send" data-fq="send" disabled>Send</button>
+          <p class="fq-email-hint" data-fq="email-hint" hidden>Add a note to send your email with it.</p>
           <p class="fq-status" data-fq="note-status" role="status" hidden></p>
         </div>
       </div>
@@ -136,6 +160,7 @@ robots: noindex
       <span class="fb-tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <h2 class="fb-thanks">Thank you for your time.</h2>
       <p>Your note is in, and I read every answer.</p>
+      <p data-fq="done-reply" hidden>I'll write back to the email you left.</p>
     </div>
   </div>
 
@@ -144,8 +169,15 @@ robots: noindex
       <label class="fq-title fq-label" for="fb-wish-note">What's one thing you wish Watch Later Tidy for Netflix did?</label>
       <p class="fq-sub">Anything at all, big or small. A sentence is plenty.</p>
       <textarea class="fq-note" id="fb-wish-note" data-fq="note" rows="5" placeholder="The job you'd like it to do, in your own words."></textarea>
+      <div class="fq-email">
+        <label class="fq-email-label" for="fb-wish-email">If you'd like me to write back, leave an email (optional)</label>
+        <p class="fq-email-help" id="fb-wish-email-help">I'll use it only to reply, then delete it after 28 days. Adding one means your note is no longer anonymous.</p>
+        <input class="fq-email-input" id="fb-wish-email" data-fq="email" type="email" placeholder="you@example.com" autocomplete="email" spellcheck="false" aria-describedby="fb-wish-email-help fb-wish-email-err">
+        <p class="fq-email-err" id="fb-wish-email-err" data-fq="email-error" hidden>That doesn't look like an email address.</p>
+      </div>
       <div class="fq-row">
         <button type="button" class="fq-send" data-fq="send" disabled>Send</button>
+        <p class="fq-email-hint" data-fq="email-hint" hidden>Add a note to send your email with it.</p>
         <p class="fq-status" data-fq="note-status" role="status" hidden></p>
       </div>
       <noscript><p class="fq-small">This page needs JavaScript. You can also email <!--email_off--><a href="mailto:support@tidywl.com">support@tidywl.com</a><!--email_on-->.</p></noscript>
@@ -154,6 +186,7 @@ robots: noindex
       <span class="fb-tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <h2 class="fb-thanks">Thank you for your time.</h2>
       <p>It's in, and I read every answer.</p>
+      <p data-fq="done-reply" hidden>I'll write back to the email you left.</p>
     </div>
   </div>
 
@@ -180,6 +213,7 @@ robots: noindex
       <h2>What I get</h2>
       <ul>
         <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your answer: what you type, or the choice you tap</span></li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your email, only if you leave one for a reply, deleted after 28 days</span></li>
         <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Whether you're on Free or Pro</span></li>
         <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The extension's version</span></li>
         <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Where you opened it from, the dashboard or What's New</span></li>
@@ -196,7 +230,7 @@ robots: noindex
     </div>
   </div>
   <div class="fb-reply">
-    <p>It's anonymous, so I can't reply from here. If you'd like an answer, ask on <a href="https://discord.gg/4j5u9xd35P" target="_blank" rel="noopener">Discord</a> or email <!--email_off--><a href="mailto:support@tidywl.com">support@tidywl.com</a><!--email_on-->.</p>
+    <p>It's anonymous unless you leave your email with a note, and then I'll write back. You can also ask on <a href="https://discord.gg/4j5u9xd35P" target="_blank" rel="noopener">Discord</a> or email <!--email_off--><a href="mailto:support@tidywl.com">support@tidywl.com</a><!--email_on-->.</p>
     <p><a href="/netflix/privacy/#feedback">Privacy policy</a></p>
   </div>
 </section>

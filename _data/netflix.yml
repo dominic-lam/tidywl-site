@@ -21,7 +21,7 @@ version: 1.9.0
 # netflix/privacy/index.html's front matter, which Liquid cannot fill from
 # here, so bump both by hand when the policy's substance changes — not for a
 # typo, per the freshness rule in CLAUDE.md.
-privacy_updated: 2026-11-19
+privacy_updated: 2026-12-06
 # The day the policy first went live. Rendered as "Published"; never bumped.
 privacy_published: 2026-09-20
 
