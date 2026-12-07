@@ -49,6 +49,7 @@ faq:
        toolbar-popup,
        pro, tonight, undo, pin,
        your-order, category-groups, critics-scores (added 2026-11-25, for 1.10.0),
+       your-critic (added 2026-12-06, for 1.10.0),
        clean-up-rules (rule-watched, rule-six-months),
        watched-fills-itself (added 2026-11-25, for 1.10.0),
        stats, mobile-sync, support,
@@ -150,6 +151,7 @@ faq:
             <li><a href="#your-order">Your own order</a></li>
             <li><a href="#category-groups">Category groups</a></li>
             <li><a href="#critics-scores">Critics' scores</a></li>
+            <li><a href="#your-critic">Your critic</a></li>
             <li><a href="#clean-up-rules">Clean-up rules</a></li>
             <li><a href="#watched-fills-itself">Watched fills itself</a></li>
             <li><a href="#stats">Stats</a></li>
@@ -247,13 +249,14 @@ faq:
         <h2>Filter My List</h2>
         <p class="tut-where">Toolbar → <b class="ui">Find</b> → the funnel (<b class="ui">Filter</b>)</p>
         <ol class="tut-steps">
-          <li>Open <b class="ui">Filter</b>. It holds seven groups. Six give one choice each, and <b class="ui">Release year</b> is a slider:
+          <li>Open <b class="ui">Filter</b>. It holds eight groups. Seven give one choice each, and <b class="ui">Release year</b> is a slider:
             <ul>
               <li><b class="ui">Type</b>: <b class="ui">Shows &amp; movies</b>, <b class="ui">Shows only</b>, <b class="ui">Movies only</b>.</li>
               <li><b class="ui">Release year</b>: a slider with two handles. Move them to narrow the grid to any span of years.</li>
               <li><b class="ui">Availability</b>: <b class="ui">Any availability</b>, <b class="ui">Playable</b>, <b class="ui">Unavailable</b>, <b class="ui">Leaving soon</b>.</li>
               <li><b class="ui">Watched</b>: <b class="ui">Any watch state</b>, <b class="ui">Not started</b>, <b class="ui">Partway</b>, <b class="ui">Watched</b>.</li>
               <li><b class="ui">IMDb rating</b>: <b class="ui">Any rating</b>, <b class="ui">8.0 and up</b>, <b class="ui">7.0 and up</b>, <b class="ui">6.0 and up</b>, <b class="ui">Unrated</b>.</li>
+              <li><b class="ui">Critics' score</b> <span class="tut-pill">Pro</span>: <b class="ui">Any score</b>, three levels, or <b class="ui">No score</b>, on the scale of <a href="#your-critic">your critic</a>.</li>
               <li><b class="ui">Runtime</b>: <b class="ui">Any runtime</b>, <b class="ui">Movies under 90 min</b>, <b class="ui">Movies 90–120 min</b>, <b class="ui">Movies over 120 min</b>.</li>
               <li><b class="ui">Pins</b>: <b class="ui">Pinned or not</b>, <b class="ui">Pinned</b>, <b class="ui">Not pinned</b>.</li>
             </ul>
@@ -278,7 +281,7 @@ faq:
         <p class="tut-note"><b class="ui">Most seasons first (shows)</b> puts the shows with the most seasons at the top, then orders them by episodes. <b class="ui">Leaving soonest first</b> is there on profiles in English, and choosing the <a href="#leaving-soon">Leaving soon</a> filter switches the sort to it.</p>
         <p class="tut-note">There is no sort by date added. Netflix keeps no date on My List that TidyWL can read, and Netflix's own order is its choice, not the order you added titles.</p>
         <p class="tut-note">Sorting never clears your selection. Folding a group drops its titles from the selection, so nothing out of sight stays selected.</p>
-        <p class="tut-note"><span class="tut-pill">Pro</span> <b class="ui">Your order</b>, second in the menu, lets you arrange My List yourself. See <a href="#your-order">your own order</a>.</p>
+        <p class="tut-note"><span class="tut-pill">Pro</span> <b class="ui">Your order</b>, second in the menu, lets you arrange My List yourself. See <a href="#your-order">your own order</a>. <b class="ui">Critics' score</b>, under <b class="ui">IMDb rating</b>, sorts by <a href="#your-critic">your critic</a>.</p>
       </article>
 
       <article class="tut" id="genres">
@@ -581,7 +584,7 @@ faq:
         <p class="tut-where">Header → <b class="ui">Playlists</b> tab → a playlist</p>
         <ol class="tut-steps">
           <li>Open a playlist from the sidebar. Its name sits at the top with <b class="ui">Rename</b> (the pencil) and <b class="ui">Delete playlist</b> (the bin).</li>
-          <li><b class="ui">Sort</b> offers <b class="ui">Your order</b>, <b class="ui">Title A–Z</b>, <b class="ui">Title Z–A</b>, <b class="ui">Newest first</b>, <b class="ui">Oldest first</b> and <b class="ui">IMDb rating</b>. <b class="ui">Filter</b> has the same groups as My List, without Pins. The magnifier searches the playlist.</li>
+          <li><b class="ui">Sort</b> offers <b class="ui">Your order</b>, <b class="ui">Title A–Z</b>, <b class="ui">Title Z–A</b>, <b class="ui">Newest first</b>, <b class="ui">Oldest first</b>, <b class="ui">IMDb rating</b> and, with Pro, <b class="ui">Critics' score</b> (see <a href="#your-critic">your critic</a>). <b class="ui">Filter</b> has the same groups as My List, without Pins. The magnifier searches the playlist.</li>
           <li>To reorder, sort by <b class="ui">Your order</b> with no search or filter, then drag a card by its handle. Dragging a selected card moves every selected card. <b class="ui">Move to top</b> and <b class="ui">Move to bottom</b> move the selection in one press.</li>
           <li><b class="ui">Remove from playlist</b>, the red bin, takes the selected titles out of the playlist.</li>
         </ol>
@@ -717,8 +720,29 @@ faq:
           <li>To hide them, switch off <b class="ui">Critics</b> in the toolbar's <b class="ui">Settings</b> group. Switch it on to bring them back.</li>
         </ol>
         <p class="tut-note">When a site has no score for a title, its tooltip says so.</p>
-        <p class="tut-note">The scores ask Netflix nothing. Netflix's numeric ids for the cards on your screen go to TidyWL's ratings table on tidywl.com, the same one the IMDb ratings use, and the answers are kept on this device for a while. Ids only, with nothing that identifies you.</p>
+        <p class="tut-note">The scores ask Netflix nothing. Netflix's numeric ids for the cards on your screen go to TidyWL's ratings table on tidywl.com, the same one the IMDb ratings use, and the answers are kept on this device for a while. Ids only, with nothing that identifies you. Sorting or filtering by <a href="#your-critic">your critic</a> sends the ids of the whole list.</p>
         <p class="tut-note">IMDb ratings stay free, in the same place. Without Pro, a bar above My List's grid says what critics' scores add, until you close it.</p>
+      </article>
+
+      <article class="tut" id="your-critic">
+        <h2>Sort and filter by your critic <span class="tut-pill">Pro</span></h2>
+        <p class="tut-where">Toolbar → <b class="ui">Settings</b> → <b class="ui">Your critic</b>, beside <b class="ui">Critics</b></p>
+        <ol class="tut-steps">
+          <li>On the <b class="ui">My List</b> tab or in a playlist, click the button beside <b class="ui">Critics</b>. It shows the site in use, which starts as Rotten Tomatoes.</li>
+          <li>Pick <b class="ui">Rotten Tomatoes</b>, <b class="ui">Metacritic</b> or <b class="ui">Letterboxd</b>. Cards in My List and your playlists now show that site's score first.</li>
+          <li>To put the best first, open <b class="ui">Sort</b> and pick <b class="ui">Critics' score</b>. Titles that site has no score for go last, under a line that counts them.</li>
+          <li>To hide the rest, open <b class="ui">Filter</b> and pick a level under <b class="ui">Critics' score</b>:
+            <ul>
+              <li>Rotten Tomatoes: <b class="ui">90% and up</b>, <b class="ui">75% and up</b> or <b class="ui">60% and up</b>.</li>
+              <li>Metacritic: <b class="ui">80 and up</b>, <b class="ui">60 and up</b> or <b class="ui">40 and up</b>.</li>
+              <li>Letterboxd: <b class="ui">4.0 and up</b>, <b class="ui">3.5 and up</b> or <b class="ui">3.0 and up</b>.</li>
+              <li><b class="ui">No score</b>: only the titles that site has no score for.</li>
+            </ul>
+          </li>
+        </ol>
+        <p class="tut-note">The first time, a line above the grid counts the scores as they come in, such as <em>"Getting critics' scores · 200 of 412"</em>. The list changes once, when the last one is in.</p>
+        <p class="tut-note">Each site has its own scale, so changing your critic sets a chosen level back to <b class="ui">Any score</b>.</p>
+        <p class="tut-note">Switching <b class="ui">Critics</b> off puts the list back in its own order. Sorting and filtering by IMDb rating stay free, and your critic does not change them.</p>
       </article>
 
       <article class="tut" id="clean-up-rules">
@@ -902,7 +926,7 @@ faq:
       "description": "Step-by-step guides for every part of TidyWL for Netflix.",
       "url": "{{ site.url }}/netflix/tutorials/",
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
-      "numberOfItems": 39,
+      "numberOfItems": 40,
       "itemListElement": [
         { "@type": "ListItem", "position": 1,  "name": "Install TidyWL for Netflix and open the dashboard", "url": "{{ site.url }}/netflix/tutorials/#install" },
         { "@type": "ListItem", "position": 2,  "name": "Find your way around the dashboard", "url": "{{ site.url }}/netflix/tutorials/#layout" },
@@ -936,13 +960,14 @@ faq:
         { "@type": "ListItem", "position": 30, "name": "Put My List in your own order (Pro)", "url": "{{ site.url }}/netflix/tutorials/#your-order" },
         { "@type": "ListItem", "position": 31, "name": "Group categories under your own name, or hide them (Pro)", "url": "{{ site.url }}/netflix/tutorials/#category-groups" },
         { "@type": "ListItem", "position": 32, "name": "Critics' scores from Rotten Tomatoes, Metacritic and Letterboxd (Pro)", "url": "{{ site.url }}/netflix/tutorials/#critics-scores" },
-        { "@type": "ListItem", "position": 33, "name": "Clean-up rules (Pro)", "url": "{{ site.url }}/netflix/tutorials/#clean-up-rules" },
-        { "@type": "ListItem", "position": 34, "name": "Watched fills itself after every Sync (Pro)", "url": "{{ site.url }}/netflix/tutorials/#watched-fills-itself" },
-        { "@type": "ListItem", "position": 35, "name": "Stats (Pro)", "url": "{{ site.url }}/netflix/tutorials/#stats" },
-        { "@type": "ListItem", "position": 36, "name": "Your playlists on your phone and in your other browsers (Pro)", "url": "{{ site.url }}/netflix/tutorials/#mobile-sync" },
-        { "@type": "ListItem", "position": 37, "name": "Support answered first (Pro)", "url": "{{ site.url }}/netflix/tutorials/#support" },
-        { "@type": "ListItem", "position": 38, "name": "Keyboard shortcuts", "url": "{{ site.url }}/netflix/tutorials/#shortcuts" },
-        { "@type": "ListItem", "position": 39, "name": "If something looks wrong", "url": "{{ site.url }}/netflix/tutorials/#troubleshooting" }
+        { "@type": "ListItem", "position": 33, "name": "Sort and filter by your critic (Pro)", "url": "{{ site.url }}/netflix/tutorials/#your-critic" },
+        { "@type": "ListItem", "position": 34, "name": "Clean-up rules (Pro)", "url": "{{ site.url }}/netflix/tutorials/#clean-up-rules" },
+        { "@type": "ListItem", "position": 35, "name": "Watched fills itself after every Sync (Pro)", "url": "{{ site.url }}/netflix/tutorials/#watched-fills-itself" },
+        { "@type": "ListItem", "position": 36, "name": "Stats (Pro)", "url": "{{ site.url }}/netflix/tutorials/#stats" },
+        { "@type": "ListItem", "position": 37, "name": "Your playlists on your phone and in your other browsers (Pro)", "url": "{{ site.url }}/netflix/tutorials/#mobile-sync" },
+        { "@type": "ListItem", "position": 38, "name": "Support answered first (Pro)", "url": "{{ site.url }}/netflix/tutorials/#support" },
+        { "@type": "ListItem", "position": 39, "name": "Keyboard shortcuts", "url": "{{ site.url }}/netflix/tutorials/#shortcuts" },
+        { "@type": "ListItem", "position": 40, "name": "If something looks wrong", "url": "{{ site.url }}/netflix/tutorials/#troubleshooting" }
       ]
     },
     {
