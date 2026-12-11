@@ -473,5 +473,9 @@
   },
   "playerLookups": {
     "paceMinutesPer4000": 30
+  },
+  "editPlaylistResponse": {
+    "statusPath": ["status"],
+    "succeeded": "STATUS_SUCCEEDED"
   }
 }
