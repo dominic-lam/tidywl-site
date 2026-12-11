@@ -5,10 +5,10 @@
 # Each *Raw is the unrounded value that counter's monotonic guard
 # compares against on the next run. One lastUpdated covers all three:
 # the run is all-or-nothing, so they always come from one response.
-deletedTotal: "3,933,000"
-deletedRaw: 3933993
-unlikedTotal: "1,890,000"
-unlikedRaw: 1890754
-movedTotal: "474,000"
-movedRaw: 474709
-lastUpdated: "2026-12-10"
+deletedTotal: "3,959,000"
+deletedRaw: 3959797
+unlikedTotal: "1,898,000"
+unlikedRaw: 1898017
+movedTotal: "477,000"
+movedRaw: 477577
+lastUpdated: "2026-12-11"
