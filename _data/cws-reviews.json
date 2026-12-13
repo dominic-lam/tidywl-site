@@ -1,5 +1,59 @@
 [
   {
+    "id": "12a7be7c-09d8-4fd4-b86b-633356367d98",
+    "author": "W. I.",
+    "stars": 5,
+    "text": "최고.",
+    "date": "2026-12-12",
+    "version": "2.8.3",
+    "lang": "ko"
+  },
+  {
+    "id": "17bb492d-549f-4bb5-a96b-084f03fa459d",
+    "author": "ITHRIS A",
+    "stars": 5,
+    "text": "great",
+    "date": "2026-12-12",
+    "version": "2.8.3",
+    "lang": "en"
+  },
+  {
+    "id": "d45ae2ac-1725-4afd-b68b-3c8f217a1890",
+    "author": "Ilia Boico",
+    "stars": 5,
+    "text": "Best app, tried couple of others like YT Watch Later Assist and Tidy WL didn't helped, this one helped, cleaned in 6 mins, the other one was estimating 374m and didn't delete anything, great app, thanks for author, good job",
+    "date": "2026-12-12",
+    "version": "2.8.3",
+    "lang": "en"
+  },
+  {
+    "id": "8a844656-0133-4b86-be92-c284e11b5b54",
+    "author": "Joe",
+    "stars": 1,
+    "text": "Does not sync my playlist, repeatedly get the error \"YouTube counts 2,129. That usually means YouTube cut the sync off partway, so try again in a minute.\" Have tried numerous steps to attempt to fix, but to no avail.",
+    "date": "2026-12-09",
+    "version": "2.8.3",
+    "lang": "en"
+  },
+  {
+    "id": "4636ce2f-384f-473a-bb69-b860dd979bfe",
+    "author": "Tom L",
+    "stars": 5,
+    "text": "Does what you want to, love it.",
+    "date": "2026-12-07",
+    "version": "2.8.3",
+    "lang": "en"
+  },
+  {
+    "id": "dd2db0ff-77c1-42c5-ab3c-0910a8b701ad",
+    "author": "SadToBeback",
+    "stars": 5,
+    "text": "It does its job well but I do wish there is a feature to separate from shorts to video. As I'm using it right now it looks like you can only categorize shorts and not videos I also do believe this one feature might exist, I might just not be looking at the right areas but I want to be able to have a filter of public videos only just like there is a filter for private/deleted only\n\nOther than that I'm in love with this extension and I think it's honestly my preferred way of searching for videos on my playlist.",
+    "date": "2026-12-05",
+    "version": "2.8.3",
+    "lang": "en"
+  },
+  {
     "id": "a7ea7bd8-64de-44b0-82c0-e60ee0843fbf",
     "author": "Nina",
     "stars": 5,
@@ -190,7 +244,7 @@
   },
   {
     "id": "257233b1-bdae-4324-9763-62d53de8ed98",
-    "author": "לידור יוסף שלום - ‏שמירת הברית מתוך חופש",
+    "author": "לידור יוסף שלום - ‏שמירת הברית בלי מלחמות",
     "stars": 5,
     "text": "Great app,saved me tokens with my agent to create a software like that on my own,thank you very much",
     "date": "2026-10-09",
