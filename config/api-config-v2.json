@@ -477,5 +477,8 @@
   "editPlaylistResponse": {
     "statusPath": ["status"],
     "succeeded": "STATUS_SUCCEEDED"
+  },
+  "playlistCreation": {
+    "gapMs": 500
   }
 }

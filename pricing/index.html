@@ -3,10 +3,10 @@ layout: default
 title: TidyWL Pro
 description: TidyWL Pro keeps your YouTube Watch Later under control automatically and makes every cleanup reversible. $4.99 a month or $47.88 a year. Available since version 2.0.
 permalink: /pricing/
-last_modified_at: 2026-10-08
+last_modified_at: 2026-12-14
 faq:
   - q: "Is the free version changing?"
-    a: "Yes, for installs made from version 2.5.0 on. A new install removes up to 1,000 hand-picked videos every 30 days for free, and the 30 days start with the first one it removes. Emptying a whole list, deleting one video from its menu, removing likes and copying never count. Every install from before 2.5.0 keeps unlimited removals. Everything else stays in the free version: search, filters, sorting, bulk delete, reorder, move, every playlist you own, tags, transcripts, export. Pro has no limit."
+    a: "Yes, for installs made from version 2.5.0 on. A new install removes up to 1,000 hand-picked videos every 30 days for free, and the 30 days start with the first one it removes. Emptying a whole list, deleting one video from its menu, removing likes and copying never count. Every install from before 2.5.0 keeps unlimited removals. Everything else stays in the free version: search, filters, sorting, bulk delete, reorder, move, every playlist you own, tags, transcripts, export. Group with AI, from version 2.9.0, is on both plans: up to 1,000 videos a month on the free plan and 5,000 on Pro. Pro has no limit on removals."
   - q: "What happens if YouTube breaks a Pro feature?"
     a: "TidyWL works with YouTube's web endpoints rather than an official API, and YouTube can change them. Most changes are fixed within hours through a remote configuration; some need an extension update. If a Pro feature is not restored within 30 days, yearly subscribers can ask for the unused part back, and monthly subscribers can cancel. The full rule is in the terms of sale."
   - q: "Who charges my card?"
@@ -18,7 +18,7 @@ faq:
   - q: "How many devices can I use Pro on?"
     a: "The browsers and devices you use yourself. The exact limit is shown when you activate your key, and you can deactivate a device you no longer use."
   - q: "Does Pro send my playlist anywhere?"
-    a: "No. Rules, undo, pin, the Lineup and saved views all run in your browser, like the rest of the extension. The Lineup reads your YouTube watch history and subscriptions to rank what to suggest, and both stay on your device. The only new thing tidywl.com stores is your licence key and its activation record, so it can check the subscription is live. We take your privacy seriously and keep the list of what leaves your browser short and public. If we later add a removal history kept with your subscription, so you can restore from another device, it will be off unless you turn it on, and the privacy policy will say exactly what it stores."
+    a: "Not by itself. Rules, undo, pin, the Lineup and saved views all run in your browser, like the rest of the extension. The Lineup reads your YouTube watch history and subscriptions to rank what to suggest, and both stay on your device. For Pro, tidywl.com stores your licence key, a record of each device you switch it on, and Paddle's reference numbers for your payments, so it can check the subscription is live and find your key again. Two features, on Free and Pro alike, do send something, and only when you press them: Group with AI, from version 2.9.0, sends the titles and channel names of the videos in the open list to tidywl.com and on to Anthropic, the company that makes the AI, after you say yes, and Send to Gemini Notebook hands the links you picked to Google. We take your privacy seriously and keep the list of what leaves your browser short and public. If we later add a removal history kept with your subscription, so you can restore from another device, it will be off unless you turn it on, and the privacy policy will say exactly what it stores."
   - q: "Do Pro subscribers get a say in what gets built?"
     a: "Yes. Feature requests and bug reports from Pro subscribers are read first and weigh most when deciding what to build next, and support emails from subscribers are answered first. It is a promise to listen first, not to build everything. Email from the address you used at checkout so we can tell."
   - q: "Is TidyWL affiliated with YouTube?"
@@ -67,6 +67,7 @@ faq:
             <li>Reorder, move and copy between playlists</li>
             <li>Watch Later, Liked videos and every playlist you own</li>
             <li>Video tags, transcript download and export</li>
+            <li>Group with AI, up to 1,000 videos a month, and playlists made from its topics (from version 2.9.0)</li>
           </ul>
         </div>
         <div class="plan best">
@@ -99,7 +100,8 @@ faq:
             <li>The bottom 10%, archived every month</li>
             <li>Pin a video and nothing removes it — no rule, no bulk delete</li>
             <li>Preview the exact list before any bulk action</li>
-            <li>Undo deletions for 90 days</li>
+            <li>Undo deletions for 90 days, and moves from version 2.9.0</li>
+            <li>Group with AI, up to 5,000 videos a month (from version 2.9.0)</li>
             <li>Saved views</li>
             <li>Search inside video descriptions</li>
             <li>Tick several channels or topics at once</li>
@@ -184,7 +186,7 @@ faq:
           <div class="feature-card">
             <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></div>
             <h3>Undo, for 90 days</h3>
-            <p>What you deleted from Watch Later or a playlist is kept on this device for 90 days. Restore one video or a whole batch, back into the playlist it came from.</p>
+            <p>What you deleted from Watch Later or a playlist is kept on this device for 90 days. Restore one video or a whole batch, back into the playlist it came from. From version 2.9.0 moves are kept too, and on the free plan as well, so Pro can bring back videos you removed before you bought it, up to 90 days back.</p>
           </div>
         </div>
       </div>
@@ -242,11 +244,13 @@ faq:
             <tr><td>Reorder, move and copy between playlists</td><td class="yes"><span aria-hidden="true">✔</span><span class="sr-only">Yes</span></td><td class="yes"><span aria-hidden="true">✔</span><span class="sr-only">Yes</span></td></tr>
             <tr><td>Watch Later, Liked videos and every playlist you own, together or one at a time</td><td class="yes"><span aria-hidden="true">✔</span><span class="sr-only">Yes</span></td><td class="yes"><span aria-hidden="true">✔</span><span class="sr-only">Yes</span></td></tr>
             <tr><td>Video tags, transcript download, export, Send to Gemini Notebook</td><td class="yes"><span aria-hidden="true">✔</span><span class="sr-only">Yes</span></td><td class="yes"><span aria-hidden="true">✔</span><span class="sr-only">Yes</span></td></tr>
+            <tr><td>Group with AI: sort a list into topics, from version 2.9.0</td><td class="limit">1,000 videos<br>a month</td><td class="limit">5,000 videos<br>a month</td></tr>
+            <tr><td>Make playlists: turn those topics into YouTube playlists, from version 2.9.0</td><td class="yes"><span aria-hidden="true">✔</span><span class="sr-only">Yes</span></td><td class="yes"><span aria-hidden="true">✔</span><span class="sr-only">Yes</span></td></tr>
             <tr><td>The Lineup: a watchlist built to fit the time you have</td><td class="no" aria-label="Not included">—</td><td class="yes"><span aria-hidden="true">✔</span><span class="sr-only">Yes</span></td></tr>
             <tr><td>Rules: finished videos, dead entries, bottom 10% monthly</td><td class="no" aria-label="Not included">—</td><td class="yes"><span aria-hidden="true">✔</span><span class="sr-only">Yes</span></td></tr>
             <tr><td>Pin a video so nothing removes it</td><td class="no" aria-label="Not included">—</td><td class="yes"><span aria-hidden="true">✔</span><span class="sr-only">Yes</span></td></tr>
             <tr><td>Preview the exact list before any bulk action</td><td class="no" aria-label="Not included">—</td><td class="yes"><span aria-hidden="true">✔</span><span class="sr-only">Yes</span></td></tr>
-            <tr><td>Undo deletions for 90 days</td><td class="no" aria-label="Not included">—</td><td class="yes"><span aria-hidden="true">✔</span><span class="sr-only">Yes</span></td></tr>
+            <tr><td>Undo deletions for 90 days, and moves from version 2.9.0</td><td class="no" aria-label="Not included">—</td><td class="yes"><span aria-hidden="true">✔</span><span class="sr-only">Yes</span></td></tr>
             <tr><td>Saved views</td><td class="no" aria-label="Not included">—</td><td class="yes"><span aria-hidden="true">✔</span><span class="sr-only">Yes</span></td></tr>
             <tr><td>Search inside video descriptions</td><td class="no" aria-label="Not included">—</td><td class="yes"><span aria-hidden="true">✔</span><span class="sr-only">Yes</span></td></tr>
             <tr><td>Tick several channels or topics at once</td><td class="limit">One at<br>a time</td><td class="yes"><span aria-hidden="true">✔</span><span class="sr-only">Yes</span></td></tr>
@@ -274,7 +278,7 @@ faq:
       <div class="faq-list">
         <div class="faq-item" aria-expanded="false">
           <button class="faq-q" type="button">Is the free version changing?<span class="plus" aria-hidden="true">+</span></button>
-          <div class="faq-a"><p>Yes, for installs made from version 2.5.0 on. A new install removes up to 1,000 hand-picked videos every 30 days for free, and the 30 days start with the first one it removes. Emptying a whole list, deleting one video from its menu, removing likes and copying never count. Every install from before 2.5.0 keeps unlimited removals. Everything else stays in the free version: search, filters, sorting, bulk delete, reorder, move, every playlist you own, tags, transcripts, export. Pro has no limit.</p></div>
+          <div class="faq-a"><p>Yes, for installs made from version 2.5.0 on. A new install removes up to 1,000 hand-picked videos every 30 days for free, and the 30 days start with the first one it removes. Emptying a whole list, deleting one video from its menu, removing likes and copying never count. Every install from before 2.5.0 keeps unlimited removals. Everything else stays in the free version: search, filters, sorting, bulk delete, reorder, move, every playlist you own, tags, transcripts, export. Group with AI, from version 2.9.0, is on both plans: up to 1,000 videos a month on the free plan and 5,000 on Pro. Pro has no limit on removals.</p></div>
         </div>
         <div class="faq-item" aria-expanded="false">
           <button class="faq-q" type="button">What happens if YouTube breaks a Pro feature?<span class="plus" aria-hidden="true">+</span></button>
@@ -298,7 +302,7 @@ faq:
         </div>
         <div class="faq-item" aria-expanded="false">
           <button class="faq-q" type="button">Does Pro send my playlist anywhere?<span class="plus" aria-hidden="true">+</span></button>
-          <div class="faq-a"><p>No. Rules, undo, pin, the Lineup and saved views all run in your browser, like the rest of the extension. The Lineup reads your YouTube watch history and subscriptions to rank what to suggest, and both stay on your device. The only new thing tidywl.com stores is your licence key and its activation record, so it can check the subscription is live. We take your privacy seriously and keep the list of what leaves your browser short and public. If we later add a removal history kept with your subscription, so you can restore from another device, it will be off unless you turn it on, and the <a href="/privacy/">privacy policy</a> will say exactly what it stores.</p></div>
+          <div class="faq-a"><p>Not by itself. Rules, undo, pin, the Lineup and saved views all run in your browser, like the rest of the extension. The Lineup reads your YouTube watch history and subscriptions to rank what to suggest, and both stay on your device. For Pro, tidywl.com stores your licence key, a record of each device you switch it on, and Paddle's reference numbers for your payments, so it can check the subscription is live and find your key again. Two features, on Free and Pro alike, do send something, and only when you press them: Group with AI, from version 2.9.0, sends the titles and channel names of the videos in the open list to tidywl.com and on to Anthropic, the company that makes the AI, after you say yes, and Send to Gemini Notebook hands the links you picked to Google. We take your privacy seriously and keep the list of what leaves your browser short and public. If we later add a removal history kept with your subscription, so you can restore from another device, it will be off unless you turn it on, and the <a href="/privacy/">privacy policy</a> will say exactly what it stores.</p></div>
         </div>
         <div class="faq-item" aria-expanded="false">
           <button class="faq-q" type="button">Do Pro subscribers get a say in what gets built?<span class="plus" aria-hidden="true">+</span></button>
