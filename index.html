@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-10-24
+last_modified_at: 2026-12-14
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -7,7 +7,7 @@ last_modified_at: 2026-10-24
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TidyWL — Clean Up Your YouTube Watch Later &amp; Stay Under the 5,000-Video Limit</title>
-  <meta name="description" content="Search, bulk delete, filter and sort your YouTube Watch Later and Liked videos. Bulk transcripts. Stay under the 5,000-video cap. Your playlist stays in your browser. Chrome, Edge and Firefox.">
+  <meta name="description" content="Search, bulk delete, filter and sort your YouTube Watch Later and Liked videos. Bulk transcripts. Stay under the 5,000-video cap. No account needed. Chrome, Edge and Firefox.">
 
   <link rel="canonical" href="https://tidywl.com/">
   <link rel="icon" type="image/png" href="assets/icon128.png">
@@ -15,7 +15,7 @@ last_modified_at: 2026-10-24
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="TidyWL — Clean Up Your YouTube Watch Later &amp; Stay Under the 5,000-Video Limit">
-  <meta property="og:description" content="Search, bulk delete, filter and sort your YouTube Watch Later and Liked videos. Bulk transcripts. Stay under the 5,000-video cap. Your playlist stays in your browser. Chrome, Edge and Firefox.">
+  <meta property="og:description" content="Search, bulk delete, filter and sort your YouTube Watch Later and Liked videos. Bulk transcripts. Stay under the 5,000-video cap. No account needed. Chrome, Edge and Firefox.">
   <meta property="og:image" content="https://tidywl.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@ last_modified_at: 2026-10-24
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TidyWL — Clean Up Your YouTube Watch Later">
-  <meta name="twitter:description" content="Search, bulk delete, filter and sort your YouTube Watch Later and Liked videos. Bulk transcripts. Stay under the 5,000-video cap. Your playlist stays in your browser. Chrome, Edge and Firefox.">
+  <meta name="twitter:description" content="Search, bulk delete, filter and sort your YouTube Watch Later and Liked videos. Bulk transcripts. Stay under the 5,000-video cap. No account needed. Chrome, Edge and Firefox.">
   <meta name="twitter:image" content="https://tidywl.com/assets/og-image.png">
 
 {% include fonts.html %}
@@ -118,7 +118,7 @@ last_modified_at: 2026-10-24
         "name": "Is it free?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Everything on this page is free: sync, search, filters, bulk delete, playlists, likes, transcripts and export. On an install made from version 2.5.0 on, removing hand-picked videos is free up to 1,000 every 30 days, counted from the first one you remove; emptying a whole list never counts. Pro is optional and removes the limit, and adds cleanup rules that run for you, 90-day undo, pinning, the Lineup and saved views, for $4.99 a month, or $3.99 a month billed yearly."
+          "text": "Yes. Everything on this page is free: sync, search, filters, bulk delete, playlists, likes, transcripts and export. On an install made from version 2.5.0 on, removing hand-picked videos is free up to 1,000 every 30 days, counted from the first one you remove; emptying a whole list never counts. Group with AI, from version 2.9.0, is free for up to 1,000 videos a month. Pro is optional: it removes the removal limit, groups up to 5,000 videos a month, and adds cleanup rules that run for you, 90-day undo, pinning, the Lineup and saved views, for $4.99 a month, or $3.99 a month billed yearly."
         }
       },
       {
@@ -174,7 +174,7 @@ last_modified_at: 2026-10-24
         "name": "Is my data sent anywhere?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Your YouTube data — titles, video IDs, channels, your playlists, your account — never leaves your browser. What does leave: each install carries a random identifier that is not linked to you or your Google account, and after you delete, unlike or move videos, or sync, the extension sends that identifier and your lifetime counts — videos deleted, likes removed, videos moved, bulk operations run, the size of your Watch Later, and your browser — to tidywl.com. The counts also include Lineups built and saved and the days you opened the dashboard, so opening it sends at most one report a day. From version 2.1 they also count how often a free install looked at the Pro plans, and special announcements shown and clicked. From version 2.7.1 they also include two highest-ever numbers: the most videos you removed in a single run, and the most YouTube lookups the extension made in any one hour. Never which videos, never your playlist, never when. There is no setting in the extension to turn this off on Chrome; uninstalling stops it. On Firefox it is the Technical and interaction data toggle under Permissions and data. Records not updated for 12 months are deleted, and counts include deletions made before this version. The extension also fetches a public config file from tidywl.com with no identifiers and no payload. If you subscribe to Pro, it also sends your licence key to tidywl.com to check that the subscription is live. If you remove the extension and answer the page that opens, your answer goes with that same random identifier, the version, the store and the counts (on Firefox only while that toggle is on), and with an email only if you leave one for a reply, which is used once and deleted within 30 days. The feedback page the dashboard opens never sends that identifier: an answer there is anonymous unless you leave an email with your note for a reply, which is deleted after 28 days. The one flow you trigger yourself: Send to Gemini Notebook sends the video links you selected to Google's Gemini Notebook using your own Google session, because that is the entire point of the feature. Full policy at tidywl.com/privacy/"
+          "text": "Your YouTube data (titles, video IDs, channels, your playlists, your account) stays in your browser unless you press one of two buttons: Group with AI or Send to Gemini Notebook. What leaves without them: each install carries a random identifier that is not linked to you or your Google account, and after you delete, unlike or move videos, or sync, the extension sends that identifier and your lifetime counts — videos deleted, likes removed, videos moved, bulk operations run, the size of your Watch Later, and your browser — to tidywl.com. The counts also include Lineups built and saved and the days you opened the dashboard, so opening it sends at most one report a day. From version 2.1 they also count how often a free install looked at the Pro plans, and special announcements shown and clicked. From version 2.7.1 they also include two highest-ever numbers: the most videos you removed in a single run, and the most YouTube lookups the extension made in any one hour. From version 2.9.0 they also count how many times you started Make playlists with Copy and with Move, how many playlists it made, and how often a free install opened the Pro plans from Group with AI. Never which videos, never your playlist, never when. There is no setting in the extension to turn this off on Chrome; uninstalling stops it. On Firefox it is the Technical and interaction data toggle under Permissions and data. Usage records not updated for 12 months are deleted, and counts include deletions made before this version. The extension also fetches a public config file from tidywl.com with no identifiers and no payload. If you subscribe to Pro, it also sends your licence key to tidywl.com to check that the subscription is live. If you remove the extension and answer the page that opens, your answer goes with that same random identifier, the version, the store and the counts (on Firefox only while that toggle is on), and with an email only if you leave one for a reply, which is used once and deleted within 30 days. The feedback page the dashboard opens never sends that identifier: an answer there is anonymous unless you leave an email with your note for a reply, which is deleted after 28 days. The two buttons: Group with AI, from version 2.9.0, sends the titles and channel names of the videos in the open list to tidywl.com, which passes them to Anthropic, the company that makes the AI. It asks you first, and our server keeps how many videos you grouped each month, never the titles. Send to Gemini Notebook sends the video links you selected to Google's Gemini Notebook using your own Google session. Full policy at tidywl.com/privacy/"
         }
       },
       {
@@ -222,7 +222,7 @@ last_modified_at: 2026-10-24
         "name": "What does Send to Gemini Notebook do?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It pushes the videos you selected into a Gemini Notebook (formerly NotebookLM) as sources, either a brand-new notebook or one you already have, without leaving the dashboard. This is the one feature that sends any of your YouTube data off your machine: the links you picked go to Google under your own Google login. Free Gemini Notebook accounts cap a notebook at 50 sources and batches larger than that have not been tested, so keep them under 50 for now. Videos Gemini Notebook cannot ingest, such as ones with no captions, private ones, or ones uploaded in the last few days, come back reported as skipped."
+          "text": "It pushes the videos you selected into a Gemini Notebook (formerly NotebookLM) as sources, either a brand-new notebook or one you already have, without leaving the dashboard. When you use it, the links you picked go to Google under your own Google login. Free Gemini Notebook accounts cap a notebook at 50 sources and batches larger than that have not been tested, so keep them under 50 for now. Videos Gemini Notebook cannot ingest, such as ones with no captions, private ones, or ones uploaded in the last few days, come back reported as skipped."
         }
       },
       {
@@ -230,7 +230,7 @@ last_modified_at: 2026-10-24
         "name": "How does the By Topic grouping work?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It scans the titles of videos in your cached Watch Later and clusters them by recurring keywords (e.g. \"recipe\", \"react\", \"interview\"). Each video is assigned to its single strongest keyword, and topics with fewer than 3 videos are excluded to avoid noise. It runs entirely in your browser: no API calls, no external service, no data sent anywhere."
+          "text": "It scans the titles of videos in your cached Watch Later and clusters them by recurring keywords (e.g. \"recipe\", \"react\", \"interview\"). Each video is assigned to its single strongest keyword, and topics with fewer than 3 videos are excluded to avoid noise. This grouping runs entirely in your browser: no API calls, no external service, no data sent anywhere. From version 2.9.0 there is also a Group with AI button, which sorts the videos into topics such as Cooking or Travel. That one does send something: after you say yes, the titles and channel names go to tidywl.com and on to Anthropic, the company that makes the AI. It is free for up to 1,000 videos a month, and Pro raises that to 5,000."
         }
       },
       {
@@ -733,7 +733,7 @@ last_modified_at: 2026-10-24
             </svg>
           </div>
           <h3>Send to Gemini Notebook</h3>
-          <p>Push your chosen videos straight into a Gemini Notebook (formerly NotebookLM) as sources — a new notebook or one you already have — without leaving the dashboard. It's the one feature that sends any of your YouTube data anywhere: the links you pick go to Google under your own login, and only when you click. Nothing else about your videos ever leaves.</p>
+          <p>Push your chosen videos straight into a Gemini Notebook (formerly NotebookLM) as sources — a new notebook or one you already have — without leaving the dashboard. The links you pick go to Google under your own login, and only when you click.</p>
         </div>
 
         <div class="feature-card">
@@ -744,7 +744,7 @@ last_modified_at: 2026-10-24
             </svg>
           </div>
           <h3>By Topic tab</h3>
-          <p>Automatically groups your Watch Later by recurring keywords in titles (e.g. "recipe", "react", "interview"). Click a topic to filter down to it, or hide it to get it out of the way — as many topics as you like. Runs 100% client-side, no API calls, no data sent anywhere.</p>
+          <p>Automatically groups your Watch Later by recurring keywords in titles (e.g. "recipe", "react", "interview"). Click a topic to filter down to it, or hide it to get it out of the way — as many topics as you like. This grouping runs in your browser and sends nothing. From version 2.9.0, Group with AI can sort the same videos into topics such as Cooking or Travel: it sends their titles and channel names to an AI, only when you press it and say yes, and it is free for up to 1,000 videos a month.</p>
         </div>
 
         </div>
@@ -873,7 +873,7 @@ last_modified_at: 2026-10-24
 
       <p class="features-tail">Plus a toolbar that stays put while you scroll, keyboard shortcuts, shift-click selection and filter chips. Works in Chrome, Edge and Firefox on a computer.</p>
       </details>
-      <p class="pro-line">Everything above is free, with hand-picked removals capped at 1,000 every 30 days on new installs. <a href="/pricing/">Pro</a> removes the cap and adds cleanup rules that run for you, 90-day undo, pinning and saved views, from $3.99 a month.</p>
+      <p class="pro-line">Everything above is free, with two limits: hand-picked removals, at 1,000 every 30 days on new installs, and Group with AI, at 1,000 videos a month. <a href="/pricing/">Pro</a> removes the first, raises the second to 5,000 and adds cleanup rules that run for you, 90-day undo, pinning and saved views, from $3.99 a month.</p>
     </div>
   </section>
 
@@ -892,7 +892,7 @@ last_modified_at: 2026-10-24
               <span class="plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-a" id="faq-free">
-              Yes. Everything on this page is free: sync, search, filters, bulk delete, playlists, likes, transcripts and export. On an install made from version 2.5.0 on, removing hand-picked videos is free up to 1,000 every 30 days, counted from the first one you remove; emptying a whole list never counts. <a href="/pricing/">Pro</a> is optional and removes the limit, and adds cleanup rules that run for you, 90-day undo, pinning, the Lineup and saved views, for $4.99 a month, or $3.99 a month billed yearly.
+              Yes. Everything on this page is free: sync, search, filters, bulk delete, playlists, likes, transcripts and export. On an install made from version 2.5.0 on, removing hand-picked videos is free up to 1,000 every 30 days, counted from the first one you remove; emptying a whole list never counts. Group with AI, from version 2.9.0, is free for up to 1,000 videos a month. <a href="/pricing/">Pro</a> is optional: it removes the removal limit, groups up to 5,000 videos a month, and adds cleanup rules that run for you, 90-day undo, pinning, the Lineup and saved views, for $4.99 a month, or $3.99 a month billed yearly.
             </div>
           </div>
 
@@ -962,7 +962,7 @@ last_modified_at: 2026-10-24
               <span class="plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-a" id="faq-5">
-              Your YouTube data — titles, video IDs, channels, your playlists, your account — never leaves your browser. What does leave: each install carries a random identifier that is not linked to you or your Google account, and after you delete, unlike or move videos, or sync, the extension sends that identifier and your lifetime counts — videos deleted, likes removed, videos moved, bulk operations run, the size of your Watch Later, and your browser — to tidywl.com. The counts also include Lineups built and saved and the days you opened the dashboard, so opening it sends at most one report a day. From version 2.1 they also count how often a free install looked at the Pro plans, and special announcements shown and clicked. From version 2.7.1 they also include two highest-ever numbers: the most videos you removed in a single run, and the most YouTube lookups the extension made in any one hour. Never which videos, never your playlist, never when. There is no setting in the extension to turn this off on Chrome; uninstalling stops it. On Firefox it is the Technical and interaction data toggle under Permissions and data. Records not updated for 12 months are deleted, and counts include deletions made before this version. The extension also fetches a public config file from tidywl.com with no identifiers and no payload. If you subscribe to Pro, it also sends your licence key to tidywl.com to check that the subscription is live. If you remove the extension and answer the page that opens, your answer goes with that same random identifier, the version, the store and the counts (on Firefox only while that toggle is on), and with an email only if you leave one for a reply, which is used once and deleted within 30 days. The feedback page the dashboard opens never sends that identifier: an answer there is anonymous unless you leave an email with your note for a reply, which is deleted after 28 days. The one flow you trigger yourself: Send to Gemini Notebook sends the video links you selected to Google's Gemini Notebook using your own Google session, because that is the entire point of the feature. Full policy at <a href="/privacy/">tidywl.com/privacy/</a>
+              Your YouTube data (titles, video IDs, channels, your playlists, your account) stays in your browser unless you press one of two buttons: Group with AI or Send to Gemini Notebook. What leaves without them: each install carries a random identifier that is not linked to you or your Google account, and after you delete, unlike or move videos, or sync, the extension sends that identifier and your lifetime counts — videos deleted, likes removed, videos moved, bulk operations run, the size of your Watch Later, and your browser — to tidywl.com. The counts also include Lineups built and saved and the days you opened the dashboard, so opening it sends at most one report a day. From version 2.1 they also count how often a free install looked at the Pro plans, and special announcements shown and clicked. From version 2.7.1 they also include two highest-ever numbers: the most videos you removed in a single run, and the most YouTube lookups the extension made in any one hour. From version 2.9.0 they also count how many times you started Make playlists with Copy and with Move, how many playlists it made, and how often a free install opened the Pro plans from Group with AI. Never which videos, never your playlist, never when. There is no setting in the extension to turn this off on Chrome; uninstalling stops it. On Firefox it is the Technical and interaction data toggle under Permissions and data. Usage records not updated for 12 months are deleted, and counts include deletions made before this version. The extension also fetches a public config file from tidywl.com with no identifiers and no payload. If you subscribe to Pro, it also sends your licence key to tidywl.com to check that the subscription is live. If you remove the extension and answer the page that opens, your answer goes with that same random identifier, the version, the store and the counts (on Firefox only while that toggle is on), and with an email only if you leave one for a reply, which is used once and deleted within 30 days. The feedback page the dashboard opens never sends that identifier: an answer there is anonymous unless you leave an email with your note for a reply, which is deleted after 28 days. The two buttons: Group with AI, from version 2.9.0, sends the titles and channel names of the videos in the open list to tidywl.com, which passes them to Anthropic, the company that makes the AI. It asks you first, and our server keeps how many videos you grouped each month, never the titles. Send to Gemini Notebook sends the video links you selected to Google's Gemini Notebook using your own Google session. Full policy at <a href="/privacy/">tidywl.com/privacy/</a>
             </div>
           </div>
 
@@ -1022,7 +1022,7 @@ last_modified_at: 2026-10-24
               <span class="plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-a" id="faq-notebook">
-              It pushes the videos you selected into a Gemini Notebook (formerly NotebookLM) as sources, either a brand-new notebook or one you already have, without leaving the dashboard. This is the one feature that sends any of your YouTube data off your machine: the links you picked go to Google under your own Google login. Free Gemini Notebook accounts cap a notebook at 50 sources and batches larger than that have not been tested, so keep them under 50 for now. Videos Gemini Notebook cannot ingest, such as ones with no captions, private ones, or ones uploaded in the last few days, come back reported as skipped.
+              It pushes the videos you selected into a Gemini Notebook (formerly NotebookLM) as sources, either a brand-new notebook or one you already have, without leaving the dashboard. When you use it, the links you picked go to Google under your own Google login. Free Gemini Notebook accounts cap a notebook at 50 sources and batches larger than that have not been tested, so keep them under 50 for now. Videos Gemini Notebook cannot ingest, such as ones with no captions, private ones, or ones uploaded in the last few days, come back reported as skipped.
             </div>
           </div>
 
@@ -1032,7 +1032,7 @@ last_modified_at: 2026-10-24
               <span class="plus" aria-hidden="true">+</span>
             </button>
             <div class="faq-a" id="faq-topic">
-              It scans the titles of videos in your cached Watch Later and clusters them by recurring keywords (e.g. "recipe", "react", "interview"). Each video is assigned to its single strongest keyword, and topics with fewer than 3 videos are excluded to avoid noise. It runs entirely in your browser: no API calls, no external service, no data sent anywhere.
+              It scans the titles of videos in your cached Watch Later and clusters them by recurring keywords (e.g. "recipe", "react", "interview"). Each video is assigned to its single strongest keyword, and topics with fewer than 3 videos are excluded to avoid noise. This grouping runs entirely in your browser: no API calls, no external service, no data sent anywhere. From version 2.9.0 there is also a Group with AI button, which sorts the videos into topics such as Cooking or Travel. That one does send something: after you say yes, the titles and channel names go to tidywl.com and on to Anthropic, the company that makes the AI. It is free for up to 1,000 videos a month, and Pro raises that to 5,000.
             </div>
           </div>
 
@@ -1076,11 +1076,11 @@ last_modified_at: 2026-10-24
     <div class="section-inner">
       <p class="section-label">Privacy</p>
       <div class="inline-heading"><h2 class="section-heading">Your videos stay yours</h2>
-      <p>No accounts. No server holding your playlist. TidyWL works in your browser with the YouTube session you already have, and your playlist stays on your computer.</p></div>
-      <p class="note"><b>Three things do leave.</b> To publish the totals at the top of this page, the extension sends tidywl.com usage counts, such as videos deleted, likes removed and videos moved, with a random install ID. Never which videos, never your playlist, never your Google account. It is always on in Chrome, where uninstalling stops it, and Firefox has a toggle for it. If you subscribe to Pro, your licence key goes to tidywl.com to check that the subscription is live. And Send to Gemini Notebook, which you start yourself, hands the links you picked to Google under your own login. <a href="/privacy/">Every detail is in the privacy policy.</a></p>
+      <p>No accounts. No server holding your playlist. TidyWL works in your browser with the YouTube session you already have, and your playlist stays on your computer unless you ask the AI to group it.</p></div>
+      <p class="note"><b>Four things do leave.</b> To publish the totals at the top of this page, the extension sends tidywl.com usage counts, such as videos deleted, likes removed and videos moved, with a random install ID. Never which videos, never your playlist, never your Google account. It is always on in Chrome, where uninstalling stops it, and Firefox has a toggle for it. If you subscribe to Pro, your licence key goes to tidywl.com to check that the subscription is live. The other two you start yourself. Group with AI, from version 2.9.0, sends the titles and channel names of the videos in the open list to tidywl.com and on to Anthropic, the company that makes the AI, after you say yes. Send to Gemini Notebook hands the links you picked to Google under your own login. <a href="/privacy/">Every detail is in the privacy policy.</a></p>
       <div class="chips">
-        <span class="chip">Playlist Stays Local</span>
-        <span class="chip">Counts, Not Content</span>
+        <span class="chip">No Playlist on Our Server</span>
+        <span class="chip">Usage Counts, Never Titles</span>
         <span class="chip">No Accounts</span>
         <span class="chip">Local by Default</span>
       </div>
