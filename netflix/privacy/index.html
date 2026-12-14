@@ -251,6 +251,15 @@ last_modified_at: 2026-11-19
          six hours of nothing after a refusal. After each Sync it removes
          watched, unpinned titles through executeRemoval() and adds them and
          the history's finished titles to the archive ("Watched") playlist.
+       - Waiting for new episodes (dashboard-continue.js, cwFindWaiting; added
+         2026-12-13, c394ceb): free, no switch. After readContinueRow() on the
+         tab's first open, Refresh and Try again: readViewed('history') for one
+         page, a second only when the first stops short of 14 days; one
+         fetchLeaving batch of at most 100 shows (the history's, plus My List's
+         caught-up ones); one fetchWatchById for names and art. At most four
+         requests, a second apart, none after a refusal. No new key: kept in the
+         page's memory (LineupState.cw.waiting). Its cards take IMDb ratings
+         (hydrateContinueImdb) and, with Pro, critics' scores like any card.
        - usage report: continue_opens only (usage-utils.js). The fill reuses
          playlist_adds, reads_refused and ops_rejected, already described.
        - manifest.json adds content-script files only; no new fetch() and no
@@ -261,7 +270,10 @@ last_modified_at: 2026-11-19
      of every title in a list sorted or filtered by critics' score. Watched
      fills itself, with Pro and off until you switch it on, reads your
      viewing history after each Sync and removes finished titles from My List.
-     New storage keys keep your own My List order, your category groups (in
+     The Continue Watching tab, with or without Pro, reads your recent viewing
+     history when you open it, to list shows waiting for new episodes, and
+     stores none of it. New storage keys keep your own My List order, your
+     category groups (in
      Chrome's sync), critics' scores and two notes you closed. The usage report
      adds one count, continue_opens."
 
@@ -400,7 +412,7 @@ last_modified_at: 2026-11-19
 
     <h2>The short version</h2>
     <ul>
-      <li><strong>Your Netflix data stays in your browser.</strong> Your watch state, your searches and, with Pro, the viewing history and thumbs Tonight reads, and the viewing history <em>Watched fills itself</em> reads from version 1.10.0, are never sent to us. The one way any of it can reach us is through a playlist: the titles <em>Watched fills itself</em> finds go into your Watched playlist, and with Pro sync on that playlist syncs like the others.</li>
+      <li><strong>Your Netflix data stays in your browser.</strong> Your watch state, your searches and, with Pro, the viewing history and thumbs Tonight reads, and the viewing history <em>Watched fills itself</em> reads from version 1.10.0, are never sent to us. Nor is the viewing history the Continue Watching tab reads from version 1.10.0, with or without Pro. Two things found with it can reach us, both only with Pro. The titles <em>Watched fills itself</em> finds go into your Watched playlist, and with Pro sync on that playlist syncs like the others. And the shows listed under <em>Waiting for new episodes</em> are cards on the dashboard, so with critics' scores on, their numeric ids are in request 8 below, with nothing that says where they came from.</li>
       <li><strong>Your playlists stay in your browser too — unless you have Pro and switch sync on.</strong> Then this profile's playlists, with each title's name, year and picture link, and the profile's name, go to our server, so your other browsers and your phone can show them. So does a title you send to your phone from Tonight. Only from browsers where you switched it on. Never for a free install.</li>
       <li><strong>If you buy Pro, your licence key goes to tidywl.com.</strong> It switches Pro on and is checked again when you open the dashboard, at most once every 15 minutes. Paddle takes the payment; your card details and your email never reach us.</li>
       <li><strong>What does leave is a random identifier and some counts.</strong> After you sync, remove or add titles, search, open a category, use a playlist or Tonight, are shown Pro's offer, or open the dashboard or the My List page for the first time in a day, and, from version 1.5.0, shortly after something fails, the extension sends tidywl.com a random ID for your install and your lifetime totals — how many titles you have removed and added, how many searches you have run, how large your My List is, and so on. Never which titles, never what you searched for, never which profile. From version 1.6.0, the counts of what failed also come with a one-word reason from a fixed list, never free text.</li>
@@ -432,6 +444,7 @@ last_modified_at: 2026-11-19
       <li><strong>Your viewing history and your thumbs, for Tonight</strong> — Pro only, from version 1.1.0, and only when you open Tonight: the titles this profile has played on Netflix and when, and the titles it has given a thumbs up, down or "love", so Tonight never offers what you have already seen or disliked. Read from Netflix's own viewing-activity service, the one behind Account → Viewing activity, through the session you are signed in with and only for the profile you are using — at most once every six hours, one page of 50 at a time a second apart, and after the first time usually just the newest page. What is kept is the title ids, the time of the last play and the thumb, in this browser only; never a title's name, never an episode, and <strong>none of it is sent to us or to anyone</strong>.</li>
       <li><strong>Which titles in your My List Netflix is about to remove</strong> — from version 1.2.0, as part of Sync. Netflix marks these on the title's picture, and gives a sentence with the last day, such as "Last day to watch on Netflix: October 5". TidyWL asks for those sentences for up to 100 titles at a time, so one or two requests for most lists, and only when you press Sync.</li>
       <li><strong>Your Continue Watching row</strong> — from version 1.8.0, for the dashboard's Continue Watching tab: the first time you open that tab on a page, and again each time you press its Refresh. Each title's id, name, type, year, picture, how far into it you are and, for a show, which episode you are on; the episode numbers come in one more request, so at most two requests, never one per title. The tab shows them while the page is open and stores none of them, except the details of a title you add to a playlist from it, kept as described under <code>tidywl_playlist_titles_&lt;profile&gt;</code> below.</li>
+      <li><strong>Your recent viewing history, for <em>Waiting for new episodes</em></strong> — with or without Pro, from version 1.10.0. Netflix leaves a show out of your Continue Watching row once you are caught up on it, even while new episodes are still coming, so the Continue Watching tab looks for those shows itself. It does this right after it reads the row: the first time you open the tab on a page, when you press Refresh, and when you press Try again on its notice. It reads the newest page of what this profile has played and when, from the same viewing-activity service Tonight reads, and one more page if the first does not reach back 14 days. Then it asks Netflix how far you are in those shows and in the shows in your My List that Sync found you caught up on, up to 100 in one request, and, for shows that are not in your My List, their names and pictures in one more. That is at most four requests, a second apart, and it stops at the first one Netflix refuses. The shows it finds are kept only while the page is open. The history is not stored and <strong>is not sent to us or to anyone</strong>; the shows it finds get their IMDb ratings the way the dashboard's other cards do, described below.</li>
       <li><strong>Your viewing history, for <em>Watched fills itself</em></strong> — Pro only, from version 1.10.0, and only on a profile where you switched it on; it is off until you do. It runs when you switch it on and after each Sync you press. Each run first checks which profile is active and reads only that profile's history, from the same viewing-activity service Tonight reads: the titles it has played and when. It reads the newest plays each time, and older ones in at most one round a day, until it reaches the oldest play or the 2,020 most recent ones, whichever comes first. It then checks which of those titles you finished, leaving out the ones in My List, which Sync has just read, as <em>Archive what I've watched…</em> does: a hundred titles a request. Its requests go one at a time, a second apart, at most 50 in a run; it stops at the first one Netflix refuses and asks nothing more for six hours. What it keeps, in this browser only, is title ids and its place in your history, as described under <code>tidywl_watched_fill_&lt;profile&gt;</code> below: never a title's name, and none of it is sent to us or to anyone. Titles it finds finished go into your Watched playlist, which is a playlist like any other.</li>
     </ul>
     <p>
@@ -492,7 +505,8 @@ last_modified_at: 2026-11-19
     <p>
       The second, from version 1.8.0, is the dashboard's Continue Watching tab. It reads your Continue Watching row from
       Netflix the first time you open the tab on a page, at most two requests, and again only when you press Refresh; until
-      the page is refreshed or left it shows what it read, and it stores none of it.
+      the page is refreshed or left it shows what it read, and it stores none of it. From version 1.10.0 it then looks for
+      shows waiting for new episodes, in at most four more requests, which read your recent viewing history.
     </p>
     <p>Held in <code>chrome.storage.local</code>, which never leaves the machine:</p>
 
@@ -716,7 +730,8 @@ last_modified_at: 2026-11-19
       it saved. From version 1.10.0 it can also switch off critics' scores alone, and then the dashboard asks for
       none. It can switch Tonight's reading of your viewing history off the same way, and correct the address that
       reading uses on netflix.com if Netflix moves it — never to anywhere outside netflix.com; from version 1.10.0 the
-      same switch and address govern <em>Watched fills itself</em>, which then reads nothing.
+      same switch and address govern <em>Watched fills itself</em>, which then reads nothing, and the viewing history
+      behind <em>Waiting for new episodes</em>, which then looks only at shows in your My List.
     </p>
     <p>
       From version 1.3.1 it can also correct the names, ids and settings the extension uses with Netflix, the ones a
@@ -812,8 +827,8 @@ last_modified_at: 2026-11-19
     </p>
     <p>
       <strong>When requests 2, 3 and 4 happen:</strong> when you press Sync, for the titles in your list; when a
-      page of search or genre results is drawn, for the titles on it; for Tonight, for the few films whose
-      details it reads; and, from version 1.1.0, for the badges on the Netflix cards on your screen, for the titles
+      page of search or genre results is drawn, for the titles on it; from version 1.8.0, when the Continue Watching
+      tab reads your row, for the titles it shows; for Tonight, for the few films whose details it reads; and, from version 1.1.0, for the badges on the Netflix cards on your screen, for the titles
       their ids could not match. All three are answered from the browser's own
       copy once a title has been matched, so a matched title is never asked about again; a title that could not be
       matched is asked about again after a week — by id, then by name on Wikidata, then by name on IMDb — at most 40
@@ -1040,7 +1055,7 @@ last_modified_at: 2026-11-19
       in My List, Continue Watching, Search (search results, categories, <em>All films</em> and <em>All shows</em>) and
       Playlists — carry Rotten Tomatoes, Metacritic and Letterboxd scores, and the extension asks the table for the ids
       of those cards as they come on screen, or close to it as you scroll. So <strong>these ids can be the titles in your
-      My List, your Continue Watching row and your playlists</strong>. Putting a whole list in order takes every title's
+      My List, your Continue Watching row and your playlists, and the shows under <em>Waiting for new episodes</em></strong>. Putting a whole list in order takes every title's
       score, so <strong>while My List or a playlist is sorted by <em>Critics' score</em>, or filtered by it, the extension
       asks about every title in that list</strong>, not only the cards on screen. It asks about each title once a page load
       at most, and not at all while it holds an answer under a week old (six hours, when the table had no scores). The
