@@ -56,6 +56,7 @@
             "**Yours first in Search.** Titles already in My List or a playlist move up, right after the ones whose name matches your search.",
             "**Recently added.** Sort My List by what you added most recently.",
             "**Last watched.** Sort Continue Watching by what you played most recently.",
+            "**Waiting for new episodes.** Continue Watching now lists shows you're caught up on, with more episodes coming.",
             "**All together.** Continue Watching in one grid instead of groups."
           ]
         },
@@ -65,8 +66,8 @@
         }
       ],
       "size": "medium",
-      "created_at": "2026-11-25",
-      "expires_at": "2027-02-25"
+      "created_at": "2026-12-26",
+      "expires_at": "2027-03-26"
     },
     {
       "id": "2026-11-v1.9.0",
