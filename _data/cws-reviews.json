@@ -1,5 +1,41 @@
 [
   {
+    "id": "7127bf74-50ce-4b41-8a85-01129a0396eb",
+    "author": "Meiner Einer",
+    "stars": 5,
+    "text": "sehr hilfreich, erfüllt voll meine erwartungen!",
+    "date": "2026-12-26",
+    "version": "2.9.0",
+    "lang": "de"
+  },
+  {
+    "id": "e07a5911-1758-41a2-8072-daeae8eb8e7e",
+    "author": "JJS FROM",
+    "stars": 5,
+    "text": "유튜브 나중에 볼 영상 한꺼번에 삭제하고 싶었는데 간단하게 잘 사용했어요",
+    "date": "2026-12-26",
+    "version": "2.9.0",
+    "lang": "ko"
+  },
+  {
+    "id": "46114d39-19a0-4502-a715-32486fc1389a",
+    "author": "Bani Clayton",
+    "stars": 5,
+    "text": "PEAKKK",
+    "date": "2026-12-25",
+    "version": "2.9.0",
+    "lang": "et"
+  },
+  {
+    "id": "8ac1ec5d-2a19-4b21-82a6-d55d9d1a982b",
+    "author": "SKRY Online",
+    "stars": 5,
+    "text": "Love it. It does what is says. Why youtube doesnt have all these features out of the box?",
+    "date": "2026-12-20",
+    "version": "2.9.0",
+    "lang": "en"
+  },
+  {
     "id": "eb25e5a5-2ab2-40da-b1d3-1c97274b2e2c",
     "author": "Asieoniezi Cone",
     "stars": 2,
